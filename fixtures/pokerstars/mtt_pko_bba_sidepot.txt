@@ -1,0 +1,39 @@
+PokerStars Hand #254002001001: Tournament #3781234567, $25+$25+$5 USD Hold'em No Limit - Level X (500/1000) - 2026/12/20 19:00:00 ET
+Table '3781234567 12' 6-max Seat #1 is the button
+Seat 1: Shorty (10000 in chips, $10.00 bounty)
+Seat 2: MidStack (25000 in chips, $22.50 bounty)
+Seat 3: Hero (40000 in chips, $35.00 bounty)
+Seat 4: Fold1 (30000 in chips, $15.00 bounty)
+Seat 5: Fold2 (30000 in chips, $15.00 bounty)
+Seat 6: Fold3 (30000 in chips, $15.00 bounty)
+MidStack: posts small blind 500
+Hero: posts big blind 1000
+Hero: posts the ante 1000
+*** HOLE CARDS ***
+Dealt to Hero [Kc Kd]
+Fold1: folds
+Fold2: folds
+Fold3: folds
+Shorty: raises 9000 to 10000 and is all-in
+MidStack: raises 15000 to 25000 and is all-in
+Hero: calls 24000
+*** FLOP *** [As 8c 3d]
+*** TURN *** [As 8c 3d] [Kh]
+*** RIVER *** [As 8c 3d Kh] [2s]
+*** SHOW DOWN ***
+MidStack: shows [Qs Qd] (a pair of Queens)
+Hero: shows [Kc Kd] (three of a kind, Kings)
+Hero collected 30000 from side pot
+Shorty: shows [Ac 9c] (a pair of Aces)
+Shorty collected 31000 from main pot
+Hero wins $11.25 for eliminating MidStack and their own bounty increases by $11.25
+MidStack finished the tournament in 42nd place
+*** SUMMARY ***
+Total pot 61000 Main pot 31000. Side pot 30000. | Rake 0
+Board [As 8c 3d Kh 2s]
+Seat 1: Shorty (button) showed [Ac 9c] and won (31000) with a pair of Aces
+Seat 2: MidStack (small blind) showed [Qs Qd] and lost with a pair of Queens
+Seat 3: Hero (big blind) showed [Kc Kd] and won (30000) with three of a kind, Kings
+Seat 4: Fold1 folded before Flop (didn't bet)
+Seat 5: Fold2 folded before Flop (didn't bet)
+Seat 6: Fold3 folded before Flop (didn't bet)

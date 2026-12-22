@@ -1,0 +1,34 @@
+Game Hand #1900223344 - Tournament #44556677 - Holdem (No Limit) - Level 12 (800/1600) - 2026/12/20 20:10:00 UTC
+Table '44556677 3' 8-max Seat #2 is the button
+Seat 1: Hero (42000)
+Seat 2: RegOne (30000)
+Seat 3: Fishy (15000)
+Seat 4: NitGuy (50000)
+Fishy posts the small blind 800
+NitGuy posts the big blind 1600
+Fishy posts ante 200
+NitGuy posts ante 200
+Hero posts ante 200
+RegOne posts ante 200
+*** HOLE CARDS ***
+Dealt to Hero [Ah Kh]
+Hero raises 1900 to 3500
+RegOne folds
+Fishy raises 11300 to 14800 and is all-in
+NitGuy folds
+Hero calls 11300
+*** FLOP *** [Ac 9d 4s]
+*** TURN *** [Ac 9d 4s] [2h]
+*** RIVER *** [Ac 9d 4s 2h] [Jd]
+*** SHOW DOWN ***
+Hero shows [Ah Kh] (a pair of Aces)
+Fishy shows [Qc Qd] (a pair of Queens)
+Hero collected 32000 from main pot
+Hero wins $25.00 bounty for eliminating Fishy
+*** SUMMARY ***
+Total pot 32000 | Rake 0
+Board [Ac 9d 4s 2h Jd]
+Seat 1: Hero showed [Ah Kh] and won (32000) with a pair of Aces
+Seat 2: RegOne (button) folded before Flop
+Seat 3: Fishy (small blind) showed [Qc Qd] and lost with a pair of Queens
+Seat 4: NitGuy (big blind) folded before Flop

@@ -1,0 +1,63 @@
+Winamax Poker - CashGame - HandId: #21409876543210-12-1734710400 - Holdem no limit (0.50€/1€) - 2026/12/20 18:40:00 UTC
+Table: 'Paris 04' 5-max (real money) Seat #2 is the button
+Seat 1: Vill1 (100€)
+Seat 2: Hero (124.50€)
+Seat 3: Vill2 (98€)
+Seat 4: Vill3 (110€)
+Seat 5: Vill4 (100€)
+*** ANTE/BLINDS ***
+Vill2 posts small blind 0.50€
+Vill3 posts big blind 1€
+Dealt to Hero [Kd Qd]
+*** PRE-FLOP ***
+Vill4 folds
+Vill1 folds
+Hero raises 1.50€ to 2.50€
+Vill2 folds
+Vill3 calls 1.50€
+*** FLOP *** [Qs 7d 2d]
+Vill3 checks
+Hero bets 2.50€
+Vill3 calls 2.50€
+*** TURN *** [Qs 7d 2d][4c]
+Vill3 checks
+Hero bets 7€
+Vill3 folds
+Uncalled bet (7€) returned to Hero
+Hero collected 9.90€ from pot
+*** SUMMARY ***
+Total pot 10.50€ | Rake 0.60€
+Board: [Qs 7d 2d 4c]
+Seat 2: Hero (button) won 9.90€
+
+Winamax Poker - Tournament "Monster Stack" buyIn: 45€ + 5€ level: 9 - HandId: #21409876543999-44-1734712200 - Holdem no limit (1000/2000/250) - 2026/12/20 19:10:00 UTC
+Table: 'Monster Stack(50123456)#012' 6-max (real money) Seat #1 is the button
+Seat 1: Shorty (18000, 22.50€ bounty)
+Seat 2: Hero (52000, 45€ bounty)
+Seat 3: VillA (41000, 22.50€ bounty)
+Seat 4: VillB (36000, 22.50€ bounty)
+*** ANTE/BLINDS ***
+Hero posts ante 250
+VillA posts ante 250
+VillB posts ante 250
+Shorty posts ante 250
+Hero posts small blind 1000
+VillA posts big blind 2000
+Dealt to Hero [Ac Ad]
+*** PRE-FLOP ***
+VillB folds
+Shorty raises 15750 to 17750 and is all-in
+Hero raises 34000 to 51750 and is all-in
+VillA folds
+Uncalled bet (34000) returned to Hero
+*** FLOP *** [Ah 8c 3d]
+*** TURN *** [Ah 8c 3d][7s]
+*** RIVER *** [Ah 8c 3d 7s][2h]
+*** SHOW DOWN ***
+Shorty shows [Kh Qc] (High card : Ace)
+Hero shows [Ac Ad] (Trips of Aces)
+Hero collected 38500 from pot
+*** SUMMARY ***
+Total pot 38500 | No rake
+Board: [Ah 8c 3d 7s 2h]
+Seat 2: Hero (small blind) won 38500

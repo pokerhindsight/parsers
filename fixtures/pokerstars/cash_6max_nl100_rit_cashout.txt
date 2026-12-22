@@ -1,0 +1,88 @@
+PokerStars Zoom Hand #254001001001:  Hold'em No Limit ($0.50/$1.00 USD) - 2026/12/20 18:10:05 ET
+Table 'Aludra' 6-max Seat #1 is the button
+Seat 1: Alice ($100.00 in chips)
+Seat 2: Bob ($100.00 in chips)
+Seat 3: Hero ($100.00 in chips)
+Seat 4: Carol ($100.00 in chips)
+Seat 5: Dave ($100.00 in chips)
+Seat 6: Eve ($100.00 in chips)
+Bob: posts small blind $0.50
+Hero: posts big blind $1.00
+*** HOLE CARDS ***
+Dealt to Hero [As Qs]
+Carol: folds
+Dave: folds
+Eve: raises $1.50 to $2.50
+Alice: folds
+Bob: folds
+Hero: raises $7.50 to $10.00
+Eve: calls $7.50
+*** FLOP *** [Ah Kd 7c]
+Hero: bets $15.00
+Eve: raises $75.00 to $90.00 and is all-in
+Hero: calls $75.00 and is all-in
+*** FIRST TURN *** [Ah Kd 7c] [2s]
+*** FIRST RIVER *** [Ah Kd 7c 2s] [5c]
+*** SECOND TURN *** [Ah Kd 7c] [Qd]
+*** SECOND RIVER *** [Ah Kd 7c Qd] [9d]
+*** FIRST SHOW DOWN ***
+Hero: shows [As Qs] (a pair of Aces)
+Eve: shows [Jd Td] (high card Ace)
+Hero collected $99.00 from pot
+*** SECOND SHOW DOWN ***
+Hero: shows [As Qs] (two pair, Aces and Queens)
+Eve: shows [Jd Td] (a straight flush, Nine to King)
+Eve collected $99.00 from pot
+*** SUMMARY ***
+Total pot $200.50 | Rake $2.50
+Hand was run twice
+FIRST Board [Ah Kd 7c 2s 5c]
+SECOND Board [Ah Kd 7c Qd 9d]
+Seat 1: Alice (button) folded before Flop (didn't bet)
+Seat 2: Bob (small blind) folded before Flop
+Seat 3: Hero (big blind) showed [As Qs] and won ($99.00) with a pair of Aces, and lost with two pair, Aces and Queens
+Seat 4: Carol folded before Flop (didn't bet)
+Seat 5: Dave folded before Flop (didn't bet)
+Seat 6: Eve showed [Jd Td] and lost with high card Ace, and won ($99.00) with a straight flush, Nine to King
+
+PokerStars Hand #254001001002:  Hold'em No Limit ($0.50/$1.00 USD) - 2026/12/20 18:14:22 ET
+Table 'Aludra' 6-max Seat #1 is the button
+Seat 1: Alice ($100.00 in chips)
+Seat 2: Bob ($100.00 in chips)
+Seat 3: Hero ($100.00 in chips)
+Seat 4: Carol ($100.00 in chips)
+Seat 5: Dave ($100.00 in chips)
+Seat 6: Eve ($100.00 in chips)
+Bob: posts small blind $0.50
+Hero: posts big blind $1.00
+*** HOLE CARDS ***
+Dealt to Hero [Ah Qh]
+Carol: folds
+Dave: folds
+Eve: folds
+Alice: raises $2.00 to $3.00
+Bob: folds
+Hero: calls $2.00
+*** FLOP *** [Kh 8h 2c]
+Hero: checks
+Alice: bets $4.00
+Hero: raises $12.00 to $16.00
+Alice: calls $12.00
+*** TURN *** [Kh 8h 2c] [3h]
+Hero: bets $81.00 and is all-in
+Alice: calls $81.00 and is all-in
+*** RIVER *** [Kh 8h 2c 3h] [9d]
+*** SHOW DOWN ***
+Hero: shows [Ah Qh] (a flush, Ace high)
+Alice: shows [Kc Kd] (three of a kind, Kings)
+Alice: cashed out the hand for $40.00 | Cash Out Fee $0.40
+Hero collected $198.00 from pot
+*** SUMMARY ***
+Total pot $200.50 | Rake $2.50
+Board [Kh 8h 2c 3h 9d]
+Seat 1: Alice (button) showed [Kc Kd] and lost with three of a kind, Kings (cashed out).
+Seat 2: Bob (small blind) folded before Flop
+Seat 3: Hero (big blind) showed [Ah Qh] and won ($198.00) with a flush, Ace high
+Seat 4: Carol folded before Flop (didn't bet)
+Seat 5: Dave folded before Flop (didn't bet)
+Seat 6: Eve folded before Flop (didn't bet)

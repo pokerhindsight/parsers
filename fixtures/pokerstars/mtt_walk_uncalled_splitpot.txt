@@ -1,0 +1,102 @@
+PokerStars Hand #254003001001: Tournament #3781234567, $25+$25+$5 USD Hold'em No Limit - Level XI (600/1200) - 2026/12/20 19:20:00 ET
+Table '3781234567 12' 6-max Seat #1 is the button
+Seat 1: Alpha (22000 in chips)
+Seat 2: Bravo (18000 in chips)
+Seat 3: Hero (35000 in chips)
+Seat 4: Charlie (29000 in chips)
+Bravo: posts small blind 600
+Hero: posts big blind 1200
+*** HOLE CARDS ***
+Dealt to Hero [7c 2d]
+Charlie: folds
+Alpha: folds
+Bravo: folds
+Uncalled bet (600) returned to Hero
+Hero collected 1200 from pot
+Hero: doesn't show hand
+*** SUMMARY ***
+Total pot 1200 | Rake 0
+Seat 1: Alpha (button) folded before Flop (didn't bet)
+Seat 2: Bravo (small blind) folded before Flop
+Seat 3: Hero (big blind) collected (1200)
+Seat 4: Charlie folded before Flop (didn't bet)
+
+PokerStars Hand #254003001002: Tournament #3781234567, $25+$25+$5 USD Hold'em No Limit - Level XI (600/1200) - 2026/12/20 19:22:10 ET
+Table '3781234567 12' 6-max Seat #2 is the button
+Seat 1: Alpha (22000 in chips)
+Seat 2: Bravo (17400 in chips)
+Seat 3: Hero (35600 in chips)
+Seat 4: Charlie (29000 in chips)
+Alpha: posts the ante 100
+Bravo: posts the ante 100
+Hero: posts the ante 100
+Charlie: posts the ante 100
+Hero: posts small blind 600
+Charlie: posts big blind 1200
+*** HOLE CARDS ***
+Dealt to Hero [Kd Qd]
+Alpha: folds
+Bravo: raises 1200 to 2400
+Hero: calls 1800
+Charlie: folds
+*** FLOP *** [Qs 8h 3c]
+Hero: checks
+Bravo: bets 2200
+Hero: calls 2200
+*** TURN *** [Qs 8h 3c] [4d]
+Hero: checks
+Bravo: checks
+*** RIVER *** [Qs 8h 3c 4d] [9s]
+Hero: bets 3500
+Bravo: folds
+Uncalled bet (3500) returned to Hero
+Hero collected 10800 from pot
+Hero: doesn't show hand
+*** SUMMARY ***
+Total pot 10800 | Rake 0
+Board [Qs 8h 3c 4d 9s]
+Seat 1: Alpha folded before Flop (didn't bet)
+Seat 2: Bravo (button) folded on the River
+Seat 3: Hero (small blind) collected (10800)
+Seat 4: Charlie (big blind) folded before Flop
+
+PokerStars Hand #254003001003: Tournament #3781234567, $25+$25+$5 USD Hold'em No Limit - Level XI (600/1200) - 2026/12/20 19:25:00 ET
+Table '3781234567 12' 6-max Seat #3 is the button
+Seat 1: Alpha (21900 in chips)
+Seat 2: Bravo (12700 in chips)
+Seat 3: Hero (41700 in chips)
+Seat 4: Charlie (27700 in chips)
+Alpha: posts the ante 150
+Bravo: posts the ante 150
+Hero: posts the ante 150
+Charlie: posts the ante 150
+Charlie: posts small blind 600
+Alpha: posts big blind 1200
+*** HOLE CARDS ***
+Dealt to Hero [Ah 5c]
+Bravo: folds
+Hero: calls 1200
+Charlie: folds
+Alpha: checks
+*** FLOP *** [Ts Jh Qc]
+Alpha: checks
+Hero: bets 1000
+Alpha: calls 1000
+*** TURN *** [Ts Jh Qc] [Kd]
+Alpha: checks
+Hero: checks
+*** RIVER *** [Ts Jh Qc Kd] [2h]
+Alpha: checks
+Hero: checks
+*** SHOW DOWN ***
+Alpha: shows [Ac 9d] (a straight, Ten to Ace)
+Hero: shows [Ah 5c] (a straight, Ten to Ace)
+Alpha collected 2800 from pot
+Hero collected 2800 from pot
+*** SUMMARY ***
+Total pot 5600 | Rake 0
+Board [Ts Jh Qc Kd 2h]
+Seat 1: Alpha (big blind) showed [Ac 9d] and won (2800) with a straight, Ten to Ace
+Seat 2: Bravo folded before Flop (didn't bet)
+Seat 3: Hero (button) showed [Ah 5c] and won (2800) with a straight, Ten to Ace
+Seat 4: Charlie (small blind) folded before Flop

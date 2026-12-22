@@ -1,0 +1,40 @@
+CoinPoker Hand #8841223344: Hold'em No Limit (₮0.50/₮1.00 USDT) - 2026/12/20 21:00:00 UTC
+Table 'NL100-Bitcoin' 7-max Seat #1 is the button
+Seat 1: CryptoPro (₮120.00 in chips)
+Seat 2: Hero (₮100.00 in chips)
+Seat 3: Whale99 (₮100.00 in chips)
+Seat 4: GrinderX (₮95.00 in chips)
+Hero: posts small blind ₮0.50
+Whale99: posts big blind ₮1.00
+GrinderX: posts straddle ₮2.00
+*** HOLE CARDS ***
+Dealt to Hero [As Ks]
+CryptoPro: folds
+Hero: raises ₮7.50 to ₮8.00
+Whale99: folds
+GrinderX: calls ₮6.00
+*** FLOP *** [Qs 7s 2d]
+Hero: bets ₮10.00
+GrinderX: calls ₮10.00
+*** TURN *** [Qs 7s 2d] [3s]
+Hero: checks
+GrinderX: bets ₮18.00
+Hero: raises ₮64.00 to ₮82.00 and is all-in
+GrinderX: calls ₮59.00 and is all-in
+Uncalled bet (₮5.00) returned to Hero
+*** FIRST RIVER *** [Qs 7s 2d 3s] [Jd]
+*** SECOND RIVER *** [Qs 7s 2d 3s] [4c]
+*** SHOW DOWN ***
+Hero: shows [As Ks] (a flush, Ace high)
+GrinderX: shows [Qh Qd] (three of a kind, Queens)
+Hero collected ₮93.00 from first pot
+Hero collected ₮93.00 from second pot
+*** SUMMARY ***
+Total pot ₮191.00 | Rake ₮5.00
+Hand was run twice
+FIRST Board [Qs 7s 2d 3s Jd]
+SECOND Board [Qs 7s 2d 3s 4c]
+Seat 1: CryptoPro (button) folded before Flop
+Seat 2: Hero (small blind) showed [As Ks] and won (₮186.00) with a flush, Ace high
+Seat 3: Whale99 (big blind) folded before Flop
+Seat 4: GrinderX showed [Qh Qd] and lost with three of a kind, Queens

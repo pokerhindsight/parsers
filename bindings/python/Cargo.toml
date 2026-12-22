@@ -1,0 +1,23 @@
+# Standalone PyO3 Python bindings package.
+# Intentionally kept OUTSIDE the root rivermark-parsers/Cargo.toml workspace
+# so core Rust CI and `cargo test --workspace` never require Python headers.
+[workspace]
+
+[package]
+name = "rivermark-hh-py"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+repository = "https://github.com/rivermark-gg/rivermark-parsers"
+homepage = "https://rivermark.gg"
+description = "Python (PyO3/maturin) bindings for the offline rivermark-hh poker hand history parser."
+
+[lib]
+name = "rivermark_hh"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.24", features = ["extension-module", "abi3-py39"] }
+rivermark-hh = { path = "../../crates/rivermark-hh" }
+serde_json = "1.0"

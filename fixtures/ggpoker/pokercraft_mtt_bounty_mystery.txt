@@ -1,0 +1,30 @@
+Poker Hand #TM774512001: Tournament #184220911, Mystery Bounty Main Event Hold'em No Limit - Level 14 (1000/2000) - 2026/12/20 20:05:11
+Table '184220911 5' 6-max Seat #1 is the button
+Seat 1: 7a9f2c11 (18000 in chips)
+Seat 2: b4e21088 (45000 in chips)
+Seat 3: Hero (62000 in chips)
+Seat 4: c19d4433 (51000 in chips)
+b4e21088: posts small blind 1000
+Hero: posts big blind 2000
+Hero: posts the ante 2000
+*** HOLE CARDS ***
+Dealt to Hero [Ac Ad]
+c19d4433: folds
+7a9f2c11: raises 16000 to 18000 and is all-in
+b4e21088: folds
+Hero: calls 16000
+*** FLOP *** [Ah 9d 4c]
+*** TURN *** [Ah 9d 4c] [7s]
+*** RIVER *** [Ah 9d 4c 7s] [2d]
+*** SHOWDOWN ***
+7a9f2c11: shows [Kd Qs] (high card Ace)
+Hero: shows [Ac Ad] (three of a kind, Aces)
+Hero collected 39000 from pot
+Hero wins $1,000.00 mystery bounty for eliminating 7a9f2c11
+*** SUMMARY ***
+Total pot 39000 | Rake 0
+Board [Ah 9d 4c 7s 2d]
+Seat 1: 7a9f2c11 (button) showed [Kd Qs] and lost with high card Ace
+Seat 2: b4e21088 (small blind) folded before Flop
+Seat 3: Hero (big blind) showed [Ac Ad] and won (39000) with three of a kind, Aces
+Seat 4: c19d4433 folded before Flop (didn't bet)

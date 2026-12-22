@@ -1,0 +1,73 @@
+Poker Hand #RC991002345: Hold'em No Limit ($0.50/$1) - 2026/12/20 19:15:02
+Table 'RushAndCash42' 6-max Seat #1 is the button
+Seat 1: 7a9f2c11 ($112.50 in chips)
+Seat 2: b4e21088 ($100.00 in chips)
+Seat 3: Hero ($154.00 in chips)
+Seat 4: c19d4433 ($120.00 in chips)
+Seat 5: f802a711 ($95.00 in chips)
+Seat 6: d22e9100 ($100.00 in chips)
+b4e21088: posts small blind $0.50
+Hero: posts big blind $1.00
+c19d4433: posts straddle $2.00
+*** HOLE CARDS ***
+Dealt to Hero [Ad Kh]
+f802a711: folds
+d22e9100: folds
+7a9f2c11: folds
+b4e21088: folds
+Hero: raises $7.00 to $8.00
+c19d4433: calls $6.00
+*** FLOP *** [As 9c 4d]
+Hero: bets $5.50
+c19d4433: calls $5.50
+*** TURN *** [As 9c 4d] [2h]
+Hero: bets $18.00
+c19d4433: calls $18.00
+*** RIVER *** [As 9c 4d 2h] [7s]
+Hero: checks
+c19d4433: checks
+*** SHOWDOWN ***
+Hero: shows [Ad Kh] (a pair of Aces)
+c19d4433: mucks hand
+Hero collected $61.75 from pot
+*** SUMMARY ***
+Total pot $63.50 | Rake $1.50 | Jackpot $0.25
+Board [As 9c 4d 2h 7s]
+Seat 1: 7a9f2c11 (button) folded before Flop (didn't bet)
+Seat 2: b4e21088 (small blind) folded before Flop
+Seat 3: Hero (big blind) showed [Ad Kh] and won ($61.75) with a pair of Aces
+Seat 4: c19d4433 mucked
+Seat 5: f802a711 folded before Flop (didn't bet)
+Seat 6: d22e9100 folded before Flop (didn't bet)
+
+Poker Hand #HD882001234: Hold'em No Limit ($1/$2) - 2026/12/20 19:22:45
+Table 'NLHGold7' 6-max Seat #1 is the button
+Seat 1: 7a9f2c11 ($200.00 in chips)
+Seat 2: Hero ($200.00 in chips)
+Seat 3: b4e21088 ($200.00 in chips)
+Hero: posts small blind $1.00
+b4e21088: posts big blind $2.00
+*** HOLE CARDS ***
+Dealt to Hero [Ks Kh]
+7a9f2c11: folds
+Hero: raises $5.00 to $6.00
+b4e21088: raises $14.00 to $20.00
+Hero: raises $180.00 to $200.00 and is all-in
+b4e21088: calls $180.00 and is all-in
+*** FIRST FLOP *** [Kc 7h 4d]
+*** FIRST TURN *** [Kc 7h 4d] [2c]
+*** FIRST RIVER *** [Kc 7h 4d 2c] [9s]
+*** SECOND FLOP *** [Qd 8s 3h]
+*** SECOND TURN *** [Qd 8s 3h] [Js]
+*** SECOND RIVER *** [Qd 8s 3h Js] [Ts]
+*** SHOWDOWN ***
+Hero: shows [Ks Kh]
+b4e21088: shows [As Qd]
+Hero collected $196.00 from first pot
+Hero: Pays Cashout $120.00 | Fee $1.20
+b4e21088 collected $196.00 from second pot
+*** SUMMARY ***
+Total pot $400.00 | Rake $8.00
+Hand was run twice
+FIRST Board [Kc 7h 4d 2c 9s]
+SECOND Board [Qd 8s 3h Js Ts]
