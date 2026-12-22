@@ -8,6 +8,9 @@ repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
 description = "Standalone offline CLI for parsing, validating, converting, and debugging poker hand histories."
+keywords = ["poker", "hand-history", "cli", "ohh", "phh"]
+categories = ["command-line-utilities", "parsing", "games"]
+readme = "../../README.md"
 
 [[bin]]
 name = "rivermark-hh"
@@ -18,3 +21,6 @@ anyhow.workspace = true
 clap.workspace = true
 rivermark-hh = { path = "../rivermark-hh" }
 serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,61 @@
+name: Parser bug / conservation mismatch
+description: Report an incorrect parse, validation mismatch, panic, or OHH/PHH codec error.
+title: "[Bug]: "
+labels: ["bug", "parser"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a parser issue!
+
+        > **PII Redaction Reminder:** Before pasting any hand history snippet, **replace real player screen names, emails, account IDs, and private table identifiers** with synthetic names (e.g. `Hero`, `Villain1`, `Alice`, `Bob`). Do not attach unsanitized personal exports.
+  - type: dropdown
+    id: room
+    attributes:
+      label: Poker Room
+      options:
+        - PokerStars (`pokerstars`)
+        - GGPoker PokerCraft (`ggpoker`)
+        - Winamax (`winamax`)
+        - WPN / ACR (`wpn_acr`)
+        - CoinPoker (`coinpoker`)
+        - OHH v1.4 / PHH TOML codec
+        - Archive / CLI / Python bindings
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Crate / CLI / Python version
+      placeholder: rivermark-hh v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened vs. what you expected?
+      description: Include any `ParseDiagnostic` codes, line/column spans, or `HandValidator` conservation errors (expected vs. actual `AmountUnits`).
+      placeholder: |
+        `rivermark-hh validate --strict` reported `pot_mismatch` (expected 10050, actual 10000)...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal anonymized reproduction hand
+      description: Run `rivermark-hh debug <file> --hand <id>` if helpful, and paste the minimal redacted hand history text.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: cli_output
+    attributes:
+      label: Output of `rivermark-hh debug` or test failure
+      render: shell
+  - type: checkboxes
+    id: pii_check
+    attributes:
+      label: Redaction confirmation
+      options:
+        - label: I removed or anonymized all real player names, account IDs, and personal data from the snippet above.
+          required: true

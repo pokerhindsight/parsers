@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security & Compliance Disclosures
+    url: https://github.com/rivermark-gg/rivermark-parsers/blob/main/SECURITY.md
+    about: Please report security vulnerabilities or offline-compliance concerns privately.
+  - name: Contributing Guide (Add a Poker Room)
+    url: https://github.com/rivermark-gg/rivermark-parsers/blob/main/CONTRIBUTING.md
+    about: Step-by-step recipe for implementing HandParser, sanitizing fixtures, and running golden tests.

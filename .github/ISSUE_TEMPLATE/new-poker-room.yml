@@ -1,0 +1,69 @@
+name: Add a poker room parser
+description: Propose support for a new poker room or network with a sanitized sample hand history.
+title: "[Room]: "
+labels: ["new-room", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping expand **`rivermark-hh`**!
+
+        > **Compliance & Privacy Reminder:** This crate is strictly for **100% offline post-session exports** (`.txt`/`.hh`/`.log`/`.zip`). Please **scrub all real player screen names, account IDs, emails, and table identifiers** before pasting any sample hand history below.
+  - type: input
+    id: room_name
+    attributes:
+      label: Poker Room / Network
+      description: Official name of the room or network (e.g., iPoker, 888poker, PartyPoker, Ignition/Bovada, ClubGG).
+      placeholder: iPoker Network
+    validations:
+      required: true
+  - type: dropdown
+    id: export_format
+    attributes:
+      label: Export format
+      options:
+        - Plain text (.txt / .hh / .log)
+        - Zip archive bundle (.zip)
+        - XML / JSON export
+        - Other (describe below)
+    validations:
+      required: true
+  - type: checkboxes
+    id: features
+    attributes:
+      label: Formats & mechanics exported by this room
+      options:
+        - label: Cash games (NLHE / PLO / PLO5)
+        - label: Fast-fold (e.g., Zoom / Rush / Snap / Blitz)
+        - label: MTT Freezeout / BBA (Big Blind Ante)
+        - label: PKO / Mystery Bounty / KO
+        - label: Tournament summaries (.txt / .zip)
+        - label: Straddles / Run-It-Twice / All-in EV Cashout
+        - label: Anonymous villains (masked screen names)
+  - type: textarea
+    id: sample_hand
+    attributes:
+      label: Anonymized sample hand history
+      description: Paste 1–3 synthetic or fully redacted hands covering header, seats, blinds/antes, actions, showdown, and summary.
+      render: text
+      placeholder: |
+        ExamplePoker Hand #100001: ...
+        Seat 1: PlayerA (100.00 in chips)
+        ...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Quirks, currencies, or edge cases
+      description: Note unusual decimal separators, non-USD currencies, tournament summary headers, multi-byte UTF-8/BOM encodings, or localized templates.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Contributor checklist
+      options:
+        - label: All real player screen names, emails, and account identifiers have been removed or replaced with synthetic handles.
+          required: true
+        - label: This format comes from an offline post-session export (no live HUD, table scraping, or memory reading).
+          required: true
+        - label: I am interested in submitting a PR for this parser following CONTRIBUTING.md.

@@ -10,6 +10,7 @@ env:
 
 jobs:
   check:
+    name: Rust (fmt, clippy, test, doc, package, licenses)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,3 +23,42 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Test
         run: cargo test --workspace
+      - name: Docs (deny warnings)
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc -p rivermark-hh --no-deps
+      - name: Package file list & dry-run
+        run: |
+          pkg_list=$(cargo package -p rivermark-hh --list)
+          echo "$pkg_list"
+          echo "$pkg_list" | grep -qx "LICENSE-MIT" || { echo "ERROR: LICENSE-MIT missing from rivermark-hh tarball"; exit 1; }
+          echo "$pkg_list" | grep -qx "README.md" || { echo "ERROR: README.md missing from rivermark-hh tarball"; exit 1; }
+          cargo publish -p rivermark-hh --dry-run
+      - name: Verify examples run
+        run: |
+          cargo run -p rivermark-hh --example parse_and_validate
+          cargo run -p rivermark-hh --example convert_ohh_phh
+      - name: Dependency license & offline guardrail check
+        run: |
+          tree=$(cargo tree -p rivermark-hh -e normal --format "{p} ({l})")
+          echo "$tree"
+          if echo "$tree" | grep -iE '\b(GPL|AGPL|LGPL|SSPL|BSL)\b'; then
+            echo "ERROR: copyleft or non-permissive license detected in rivermark-hh normal dependencies"
+            exit 1
+          fi
+
+  python-bindings:
+    name: Python Bindings (PyO3 check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Check Python bindings crate
+        run: |
+          cargo check --manifest-path bindings/python/Cargo.toml
+          cargo clippy --manifest-path bindings/python/Cargo.toml --all-targets -- -D warnings

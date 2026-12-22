@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">rivermark-parsers — Exact-integer offline poker hand history parser</title>
+  <desc id="desc">Minimalist dark-slate and emerald geometric poker telemetry banner for rivermark-hh and rivermark-hh-cli.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1117"/>
+      <stop offset="52%" stop-color="#0F1722"/>
+      <stop offset="100%" stop-color="#0A1A17"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#059669" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#34D399" stop-opacity="0.9"/>
+      <stop offset="72%" stop-color="#10B981" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="telemetryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.4"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1280" height="340" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base dark-slate frame (reads cleanly on GitHub light & dark themes) -->
+    <rect width="1280" height="340" fill="url(#bg)"/>
+    <rect width="1280" height="340" fill="url(#grid)"/>
+    <rect width="1280" height="340" fill="url(#glow)"/>
+
+    <!-- Top & bottom hairline rules -->
+    <rect x="0" y="0" width="1280" height="2" fill="url(#accentLine)"/>
+    <rect x="0" y="338" width="1280" height="2" fill="url(#accentLine)"/>
+
+    <!-- Geometric poker telemetry motif (right side) -->
+    <g transform="translate(810, 42)" fill="none">
+      <!-- Subtle diamond table geometry -->
+      <path d="M210 18 L398 128 L210 238 L22 128 Z" stroke="#1E293B" stroke-width="1.5"/>
+      <path d="M210 46 L354 128 L210 210 L66 128 Z" stroke="#10B981" stroke-opacity="0.24" stroke-width="1.25" stroke-dasharray="5 5"/>
+
+      <!-- Stacked abstract hand-history cards -->
+      <g transform="translate(154, 48) rotate(-14 48 68)">
+        <rect x="0" y="0" width="88" height="126" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+        <path d="M16 26 H54 M16 42 H70 M16 58 H62 M16 74 H48" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(212, 62) rotate(12 48 68)">
+        <rect x="0" y="0" width="88" height="126" rx="10" fill="#0D1926" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.5"/>
+        <path d="M16 28 H64 M16 44 H52 M16 60 H72 M16 76 H44" stroke="#34D399" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <!-- Foreground hero diamond card -->
+      <g transform="translate(182, 54)">
+        <rect x="0" y="0" width="96" height="136" rx="11" fill="#0B1320" stroke="#34D399" stroke-width="1.8"/>
+        <!-- Minimal geometric spade/diamond conservation emblem -->
+        <path d="M48 38 L70 68 L48 98 L26 68 Z" fill="#10B981" fill-opacity="0.16" stroke="#34D399" stroke-width="2"/>
+        <path d="M38 68 L45 75 L59 60" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="16" cy="18" r="3" fill="#34D399"/>
+        <circle cx="80" cy="118" r="3" fill="#34D399" fill-opacity="0.55"/>
+      </g>
+
+      <!-- Conservation telemetry line & nodes -->
+      <path d="M10 198 L72 198 L104 166 L146 184 L184 146 L232 162 L278 118 L334 134 L388 86 L422 86"
+            stroke="url(#telemetryGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="104" cy="166" r="4" fill="#0B1117" stroke="#34D399" stroke-width="2"/>
+      <circle cx="184" cy="146" r="4" fill="#0B1117" stroke="#34D399" stroke-width="2"/>
+      <circle cx="278" cy="118" r="4" fill="#0B1117" stroke="#34D399" stroke-width="2"/>
+      <circle cx="388" cy="86" r="4.5" fill="#10B981"/>
+
+      <!-- Compact pipeline label chips -->
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#94A3B8">
+        <rect x="26" y="218" width="90" height="24" rx="6" fill="#111827" stroke="#1E293B" stroke-width="1"/>
+        <text x="71" y="234" text-anchor="middle" fill="#CBD5E1">i64 units</text>
+
+        <rect x="130" y="218" width="92" height="24" rx="6" fill="#111827" stroke="#1E293B" stroke-width="1"/>
+        <text x="176" y="234" text-anchor="middle" fill="#CBD5E1">BLAKE3-128</text>
+
+        <rect x="236" y="218" width="84" height="24" rx="6" fill="#111827" stroke="#1E293B" stroke-width="1"/>
+        <text x="278" y="234" text-anchor="middle" fill="#6EE7B7">OHH v1.4</text>
+
+        <rect x="334" y="218" width="82" height="24" rx="6" fill="#111827" stroke="#1E293B" stroke-width="1"/>
+        <text x="375" y="234" text-anchor="middle" fill="#6EE7B7">PHH TOML</text>
+      </g>
+    </g>
+
+    <!-- Left hero typography -->
+    <g transform="translate(72, 0)">
+      <!-- Eyebrow pill -->
+      <rect x="0" y="64" width="276" height="26" rx="13" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
+      <circle cx="16" cy="77" r="3.5" fill="#34D399"/>
+      <text x="28" y="81" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="#6EE7B7">OPEN-CORE · MIT · 100% OFFLINE</text>
+
+      <!-- Title -->
+      <text x="0" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.2" fill="#F8FAFC">rivermark<tspan fill="#34D399">-parsers</tspan></text>
+
+      <!-- Subtitle -->
+      <text x="2" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="400" fill="#94A3B8">Exact-integer poker hand history parsing, chip-conservation</text>
+      <text x="2" y="225" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="400" fill="#94A3B8">validation, and lossless OHH v1.4 / PHH TOML codecs in Rust.</text>
+
+      <!-- Room strip -->
+      <g transform="translate(2, 260)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#64748B">
+        <text x="0" y="16" fill="#CBD5E1">PokerStars</text>
+        <text x="90" y="16" fill="#334155">·</text>
+        <text x="108" y="16" fill="#CBD5E1">GGPoker</text>
+        <text x="176" y="16" fill="#334155">·</text>
+        <text x="194" y="16" fill="#CBD5E1">Winamax</text>
+        <text x="262" y="16" fill="#334155">·</text>
+        <text x="280" y="16" fill="#CBD5E1">WPN/ACR</text>
+        <text x="348" y="16" fill="#334155">·</text>
+        <text x="366" y="16" fill="#CBD5E1">CoinPoker</text>
+        <text x="454" y="16" fill="#334155">·</text>
+        <text x="472" y="16" fill="#34D399">+ Python</text>
+      </g>
+    </g>
+  </g>
+  <!-- Outer subtle border for seamless contrast on both GitHub light & dark themes -->
+  <rect x="0.75" y="0.75" width="1278.5" height="338.5" rx="19.25" fill="none" stroke="#334155" stroke-opacity="0.65" stroke-width="1.5"/>
+</svg>

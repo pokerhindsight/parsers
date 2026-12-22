@@ -1,5 +1,7 @@
-/target
+target/
 Cargo.lock
+bindings/python/dist/
+*.whl
 *.tmp
 *.swp
 .DS_Store

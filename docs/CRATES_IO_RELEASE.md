@@ -4,26 +4,27 @@ Checklist for publishing the open-core MIT crate [`rivermark-hh`](../crates/rive
 
 ## 1. Compliance & Clean-Room Audit
 
-- [ ] Confirm **zero** live HUD, table scraping, screen capture, memory reading, process hooking, or background file-tailing code exists in the repo.
-- [ ] Confirm **zero** SaaS, auth, billing, telemetry, or proprietary references are present in `Cargo.toml` or `crates/`.
-- [ ] Audit transitive dependency licenses (strictly MIT / Apache-2.0 / BSD-3-Clause / ISC / Zlib / CC0-1.0 — zero GPL/AGPL):
+- [x] Confirm **zero** live HUD, table scraping, screen capture, memory reading, process hooking, or background file-tailing code exists in the repo.
+- [x] Confirm **zero** SaaS, auth, billing, telemetry, or proprietary references are present in `Cargo.toml` or `crates/`.
+- [x] Audit transitive dependency licenses (strictly MIT / Apache-2.0 / BSD-3-Clause / ISC / Zlib / CC0-1.0 / Unlicense — zero GPL/AGPL):
   ```bash
   cargo tree -p rivermark-hh -e normal --format "{p} ({l})"
   # Optional if cargo-deny is installed:
   cargo deny check licenses
   ```
-- [ ] Confirm all committed fixtures under `fixtures/` are sanitized (no real player PII).
+- [x] Confirm all committed fixtures under `fixtures/` are sanitized (no real player PII).
 
 ## 2. Crate Metadata & Packaging Preflight
 
-- [ ] Verify [`crates/rivermark-hh/Cargo.toml`](../crates/rivermark-hh/Cargo.toml) has:
+- [x] Verify [`crates/rivermark-hh/Cargo.toml`](../crates/rivermark-hh/Cargo.toml) has:
   - `version = "0.1.0"` (via `workspace.package`)
   - `license = "MIT"`
   - `description`, `repository`, `homepage`, `keywords`, `categories`
   - `rust-version = "1.89"`
-  - `readme` (copy or reference `../../README.md` if desired before packaging; note crates.io verifies relative paths exist inside the packaged tarball)
-- [ ] Confirm `LICENSE-MIT` is included in the crate tarball (check output of `--list`).
-- [ ] Confirm [`bindings/python/`](../bindings/python/) remains **outside** root workspace `members`.
+  - `readme = "../../README.md"` (verified packaged as `README.md` via `cargo package --list`)
+  - `[lints] workspace = true` (inherits `unsafe_code = "forbid"`)
+- [x] Confirm `LICENSE-MIT` is included in the crate tarball (verified via `cargo package -p rivermark-hh --allow-dirty --list`).
+- [x] Confirm [`bindings/python/`](../bindings/python/) remains **outside** root workspace `members`.
 
 ## 3. Quality Gates
 
