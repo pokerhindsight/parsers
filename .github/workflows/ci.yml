@@ -26,24 +26,24 @@ jobs:
       - name: Docs (deny warnings)
         env:
           RUSTDOCFLAGS: -D warnings
-        run: cargo doc -p rivermark-hh --no-deps
+        run: cargo doc -p pokerhindsight-hh --no-deps
       - name: Package file list & dry-run
         run: |
-          pkg_list=$(cargo package -p rivermark-hh --list)
+          pkg_list=$(cargo package -p pokerhindsight-hh --list)
           echo "$pkg_list"
-          echo "$pkg_list" | grep -qx "LICENSE-MIT" || { echo "ERROR: LICENSE-MIT missing from rivermark-hh tarball"; exit 1; }
-          echo "$pkg_list" | grep -qx "README.md" || { echo "ERROR: README.md missing from rivermark-hh tarball"; exit 1; }
-          cargo publish -p rivermark-hh --dry-run
+          echo "$pkg_list" | grep -qx "LICENSE-MIT" || { echo "ERROR: LICENSE-MIT missing from pokerhindsight-hh tarball"; exit 1; }
+          echo "$pkg_list" | grep -qx "README.md" || { echo "ERROR: README.md missing from pokerhindsight-hh tarball"; exit 1; }
+          cargo publish -p pokerhindsight-hh --dry-run
       - name: Verify examples run
         run: |
-          cargo run -p rivermark-hh --example parse_and_validate
-          cargo run -p rivermark-hh --example convert_ohh_phh
+          cargo run -p pokerhindsight-hh --example parse_and_validate
+          cargo run -p pokerhindsight-hh --example convert_ohh_phh
       - name: Dependency license & offline guardrail check
         run: |
-          tree=$(cargo tree -p rivermark-hh -e normal --format "{p} ({l})")
+          tree=$(cargo tree -p pokerhindsight-hh -e normal --format "{p} ({l})")
           echo "$tree"
           if echo "$tree" | grep -iE '\b(GPL|AGPL|LGPL|SSPL|BSL)\b'; then
-            echo "ERROR: copyleft or non-permissive license detected in rivermark-hh normal dependencies"
+            echo "ERROR: copyleft or non-permissive license detected in pokerhindsight-hh normal dependencies"
             exit 1
           fi
 

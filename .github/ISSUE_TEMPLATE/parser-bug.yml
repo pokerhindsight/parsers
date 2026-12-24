@@ -27,7 +27,7 @@ body:
     id: version
     attributes:
       label: Crate / CLI / Python version
-      placeholder: rivermark-hh v0.1.0
+      placeholder: pokerhindsight-hh v0.1.0
     validations:
       required: true
   - type: textarea
@@ -36,21 +36,21 @@ body:
       label: What happened vs. what you expected?
       description: Include any `ParseDiagnostic` codes, line/column spans, or `HandValidator` conservation errors (expected vs. actual `AmountUnits`).
       placeholder: |
-        `rivermark-hh validate --strict` reported `pot_mismatch` (expected 10050, actual 10000)...
+        `pokerhindsight-hh validate --strict` reported `pot_mismatch` (expected 10050, actual 10000)...
     validations:
       required: true
   - type: textarea
     id: repro
     attributes:
       label: Minimal anonymized reproduction hand
-      description: Run `rivermark-hh debug <file> --hand <id>` if helpful, and paste the minimal redacted hand history text.
+      description: Run `pokerhindsight-hh debug <file> --hand <id>` if helpful, and paste the minimal redacted hand history text.
       render: text
     validations:
       required: true
   - type: textarea
     id: cli_output
     attributes:
-      label: Output of `rivermark-hh debug` or test failure
+      label: Output of `pokerhindsight-hh debug` or test failure
       render: shell
   - type: checkboxes
     id: pii_check

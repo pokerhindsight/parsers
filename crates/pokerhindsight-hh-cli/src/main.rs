@@ -4,13 +4,13 @@ use std::process::ExitCode;
 
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand, ValueEnum};
-use rivermark_hh::{
+use pokerhindsight_hh::{
     ohh, phh, DiagnosticSeverity, HandValidator, ParserRegistry, RoomId, ValidationStatus,
 };
 
 #[derive(Parser)]
 #[command(
-    name = "rivermark-hh",
+    name = "pokerhindsight-hh",
     version,
     about = "Offline exact-integer poker hand history parser, validator, and OHH/PHH converter."
 )]

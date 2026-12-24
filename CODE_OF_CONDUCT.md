@@ -55,7 +55,7 @@ requests, or representing the project on social media.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for the project via GitHub
-Private Vulnerability Reporting / maintainer contact at **security@rivermark.gg**.
+Private Vulnerability Reporting / maintainer contact at **security@pokerhindsight.com**.
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the
@@ -68,4 +68,4 @@ version 2.1, available at
 https://www.contributor-covenant.org/version/2.1/code_of_conduct.html.
 
 Community Enforcement Guidelines were adapted from the [Mozilla Community
-Overview](https://www.mozilla.org/en-US/room/community/guidelines/).
+Overview](https://github.com/mozilla/diversity).

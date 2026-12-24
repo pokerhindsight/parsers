@@ -188,7 +188,7 @@ impl ParserRegistry {
         }
     }
 
-    /// Creates a registry loaded with all built-in Rivermark room parsers.
+    /// Creates a registry loaded with all built-in PokerHindsight room parsers.
     pub fn with_defaults() -> Self {
         let mut reg = Self::new();
         reg.register(Box::new(crate::rooms::pokerstars::PokerStarsParser));

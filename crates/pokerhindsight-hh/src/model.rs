@@ -404,7 +404,7 @@ impl GameType {
     }
 }
 
-/// Tournament structure variant matching Rivermark's canonical control-plane enum.
+/// Tournament structure variant matching PokerHindsight's canonical control-plane enum.
 #[derive(Copy, Clone, Debug, Default, Eq, PartialEq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum TournamentVariant {
@@ -476,7 +476,7 @@ impl Street {
     }
 }
 
-/// Canonical action types aligned 1:1 with Rivermark's DuckDB schema.
+/// Canonical action types aligned 1:1 with PokerHindsight's DuckDB schema.
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ActionType {

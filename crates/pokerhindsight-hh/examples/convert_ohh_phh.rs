@@ -1,16 +1,16 @@
 //! Demonstrates lossless conversion and round-trip verification between canonical
-//! `rivermark-hh` hands, Open Hand History (OHH v1.4 JSON), and UofT PHH (TOML).
+//! `pokerhindsight-hh` hands, Open Hand History (OHH v1.4 JSON), and UofT PHH (TOML).
 //!
 //! Run with:
 //! ```sh
-//! cargo run -p rivermark-hh --example convert_ohh_phh
-//! cargo run -p rivermark-hh --example convert_ohh_phh -- fixtures/coinpoker/cash_and_mtt_usdt.txt
+//! cargo run -p pokerhindsight-hh --example convert_ohh_phh
+//! cargo run -p pokerhindsight-hh --example convert_ohh_phh -- fixtures/coinpoker/cash_and_mtt_usdt.txt
 //! ```
 
 use std::env;
 use std::path::PathBuf;
 
-use rivermark_hh::{ohh, phh, ParserRegistry};
+use pokerhindsight_hh::{ohh, phh, ParserRegistry};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let default_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))

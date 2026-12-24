@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping expand **`rivermark-hh`**!
+        Thanks for helping expand **`pokerhindsight-hh`**!
 
         > **Compliance & Privacy Reminder:** This crate is strictly for **100% offline post-session exports** (`.txt`/`.hh`/`.log`/`.zip`). Please **scrub all real player screen names, account IDs, emails, and table identifiers** before pasting any sample hand history below.
   - type: input

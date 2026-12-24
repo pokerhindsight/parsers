@@ -1,6 +1,6 @@
-# Contributing to `rivermark-parsers`
+# Contributing to `pokerhindsight/parsers`
 
-Thank you for helping keep open-core poker hand history parsing fast, exact, and up to date! This repository produces the MIT-licensed [`rivermark-hh`](crates/rivermark-hh) crate, the [`rivermark-hh-cli`](crates/rivermark-hh-cli) binary, and optional [`bindings/python/`](bindings/python/) bindings.
+Thank you for helping keep open-core poker hand history parsing fast, exact, and up to date! This repository produces the MIT-licensed [`pokerhindsight-hh`](crates/pokerhindsight-hh) crate, the [`pokerhindsight-hh-cli`](crates/pokerhindsight-hh-cli) binary, and optional [`bindings/python/`](bindings/python/) bindings.
 
 Whether you are adding a brand-new poker room, tightening an edge case (straddles, Run-It-Twice/3x, Mystery Bounty, BBA, EV Cashout), or submitting a sanitized fixture, you are very welcome here.
 
@@ -26,7 +26,7 @@ Before opening a PR, make sure your change satisfies every rule below:
 ## Quick Paths to Contribute
 
 - **Request a new poker room:** Open a [New Poker Room issue](.github/ISSUE_TEMPLATE/new-poker-room.yml) with 1–3 anonymized sample hands.
-- **Report a parse bug or conservation mismatch:** Open a [Parser Bug issue](.github/ISSUE_TEMPLATE/parser-bug.yml) with a minimal redacted reproduction and `rivermark-hh debug` output.
+- **Report a parse bug or conservation mismatch:** Open a [Parser Bug issue](.github/ISSUE_TEMPLATE/parser-bug.yml) with a minimal redacted reproduction and `pokerhindsight-hh debug` output.
 - **Ship a new room parser:** Follow the 5-step recipe below!
 
 ---
@@ -35,18 +35,18 @@ Before opening a PR, make sure your change satisfies every rule below:
 
 ### Step 1 — Define or Reuse `RoomId`
 
-In [`crates/rivermark-hh/src/model.rs`](crates/rivermark-hh/src/model.rs), check whether the room already exists in `RoomId`. If adding a new room, update:
+In [`crates/pokerhindsight-hh/src/model.rs`](crates/pokerhindsight-hh/src/model.rs), check whether the room already exists in `RoomId`. If adding a new room, update:
 - enum variant (use `#[serde(rename = "...")]` if snake_case differs from the identifier you want on the wire)
 - `RoomId::as_str()`
 - `RoomId::display_name()`
 - `RoomId::is_anonymous_room()` (return `true` only when the room exports masked villain identities, like GGPoker PokerCraft)
 - `FromStr` implementation
 
-Update the matching CLI `RoomArg` enum in [`crates/rivermark-hh-cli/src/main.rs`](crates/rivermark-hh-cli/src/main.rs) so `--room <name>` works cleanly too.
+Update the matching CLI `RoomArg` enum in [`crates/pokerhindsight-hh-cli/src/main.rs`](crates/pokerhindsight-hh-cli/src/main.rs) so `--room <name>` works cleanly too.
 
 ### Step 2 — Implement `HandParser`
 
-Create `crates/rivermark-hh/src/rooms/<room>.rs`, export the module in [`crates/rivermark-hh/src/rooms/mod.rs`](crates/rivermark-hh/src/rooms/mod.rs), and implement [`HandParser`](crates/rivermark-hh/src/traits.rs):
+Create `crates/pokerhindsight-hh/src/rooms/<room>.rs`, export the module in [`crates/pokerhindsight-hh/src/rooms/mod.rs`](crates/pokerhindsight-hh/src/rooms/mod.rs), and implement [`HandParser`](crates/pokerhindsight-hh/src/traits.rs):
 
 ```rust
 use crate::model::RoomId;
@@ -79,14 +79,14 @@ impl HandParser for ExampleRoomParser {
 }
 ```
 
-Reuse the shared helpers in [`crates/rivermark-hh/src/rooms/mod.rs`](crates/rivermark-hh/src/rooms/mod.rs):
+Reuse the shared helpers in [`crates/pokerhindsight-hh/src/rooms/mod.rs`](crates/pokerhindsight-hh/src/rooms/mod.rs):
 - `split_blocks` — splits normalized input into `(start_line_1based, end_line_1based, chunk)`
 - `detect_currency_and_symbol`, `parse_amount`, `parse_money_with_currency`
 - `parse_seat_line`, `parse_summary_pot_line`, `match_player_prefix`, `strip_all_in_suffix`, `parse_raise_to`
 - `parse_cards_list`, `extract_bracketed_groups`, `parse_datetime_utc`
 - `diag_warning` — builds source-anchored `ParseDiagnostic` warnings
 
-Register the parser inside `ParserRegistry::with_defaults()` in [`crates/rivermark-hh/src/traits.rs`](crates/rivermark-hh/src/traits.rs).
+Register the parser inside `ParserRegistry::with_defaults()` in [`crates/pokerhindsight-hh/src/traits.rs`](crates/pokerhindsight-hh/src/traits.rs).
 
 ### Step 3 — Sanitize & Add Golden Fixtures
 
@@ -108,7 +108,7 @@ Try to cover the real edge cases your room exports:
 
 ### Step 4 — Satisfy `HandValidator` Invariants
 
-Every parsed [`Hand`](crates/rivermark-hh/src/model.rs) must pass `HandValidator::validate_and_finalize(&mut hand)` with `ValidationStatus::Valid` on clean fixtures (and `ValidWithWarnings` on intentionally degraded inputs):
+Every parsed [`Hand`](crates/pokerhindsight-hh/src/model.rs) must pass `HandValidator::validate_and_finalize(&mut hand)` with `ValidationStatus::Valid` on clean fixtures (and `ValidWithWarnings` on intentionally degraded inputs):
 
 - Unique seats, valid `button_seat`, non-negative `sb_units` / `bb_units`, deterministic `hand_fingerprint` (`BLAKE3-128("{room}:{room_hand_id}")`).
 - Exact integer chip conservation across all players:
@@ -120,23 +120,23 @@ Every parsed [`Hand`](crates/rivermark-hh/src/model.rs) must pass `HandValidator
 
 ### Step 5 — Verify Golden Tests & OHH / PHH Round-Trips
 
-Add integration tests under `crates/rivermark-hh/tests/` asserting:
+Add integration tests under `crates/pokerhindsight-hh/tests/` asserting:
 1. Exact room metadata, stakes, blinds/antes, pots, rake, bounties, cashouts, and `hero_net_won_units()`.
 2. `ValidationStatus::Valid` (zero warnings, zero errors) on clean fixtures.
 3. Lossless round-trip compatibility through both canonical codecs:
-   - **Open Hand History (OHH v1.4 JSON):** `rivermark_hh::ohh::to_ohh_json(&hand)` → `ohh::from_ohh_json(&json)`
-   - **Poker Hand History (PHH TOML):** `rivermark_hh::phh::to_phh_toml(&hand)` → `phh::from_phh_toml(&toml)`
+   - **Open Hand History (OHH v1.4 JSON):** `pokerhindsight_hh::ohh::to_ohh_json(&hand)` → `ohh::from_ohh_json(&json)`
+   - **Poker Hand History (PHH TOML):** `pokerhindsight_hh::phh::to_phh_toml(&hand)` → `phh::from_phh_toml(&toml)`
 
 Inspect your fixture interactively using the CLI and runnable examples:
 
 ```bash
-cargo run -p rivermark-hh-cli -- validate fixtures/<room>/<file>.txt --strict
-cargo run -p rivermark-hh-cli -- convert fixtures/<room>/<file>.txt --to ohh
-cargo run -p rivermark-hh-cli -- convert fixtures/<room>/<file>.txt --to phh
-cargo run -p rivermark-hh-cli -- debug fixtures/<room>/<file>.txt
+cargo run -p pokerhindsight-hh-cli -- validate fixtures/<room>/<file>.txt --strict
+cargo run -p pokerhindsight-hh-cli -- convert fixtures/<room>/<file>.txt --to ohh
+cargo run -p pokerhindsight-hh-cli -- convert fixtures/<room>/<file>.txt --to phh
+cargo run -p pokerhindsight-hh-cli -- debug fixtures/<room>/<file>.txt
 
-cargo run -p rivermark-hh --example parse_and_validate -- fixtures/<room>/<file>.txt
-cargo run -p rivermark-hh --example convert_ohh_phh -- fixtures/<room>/<file>.txt
+cargo run -p pokerhindsight-hh --example parse_and_validate -- fixtures/<room>/<file>.txt
+cargo run -p pokerhindsight-hh --example convert_ohh_phh -- fixtures/<room>/<file>.txt
 ```
 
 ---
@@ -149,10 +149,10 @@ Run the exact CI checks from [`.github/workflows/ci.yml`](.github/workflows/ci.y
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
-RUSTDOCFLAGS="-D warnings" cargo doc -p rivermark-hh --no-deps
-cargo package -p rivermark-hh --allow-dirty --list
+RUSTDOCFLAGS="-D warnings" cargo doc -p pokerhindsight-hh --no-deps
+cargo package -p pokerhindsight-hh --allow-dirty --list
 ```
 
 ## Optional Language Bindings
 
-The standalone Python PyO3 package in [`bindings/python/`](bindings/python/) is intentionally **excluded** from the root Cargo workspace so core Rust contributors and CI do not require Python headers or `maturin`. Update it only if top-level convenience functions in `rivermark-hh` change.
+The standalone Python PyO3 package in [`bindings/python/`](bindings/python/) is intentionally **excluded** from the root Cargo workspace so core Rust contributors and CI do not require Python headers or `maturin`. Update it only if top-level convenience functions in `pokerhindsight-hh` change.

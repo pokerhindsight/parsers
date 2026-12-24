@@ -1,7 +1,7 @@
 use std::io::{Cursor, Write};
 use std::path::PathBuf;
 
-use rivermark_hh::{
+use pokerhindsight_hh::{
     compute_hand_fingerprint, fingerprint_to_hex, ohh, phh, ActionType, AmountUnits, AnteType,
     BountyKind, DiagnosticSeverity, GameFormat, HandValidator, ParserRegistry, RoomId,
     TournamentVariant, ValidationStatus,

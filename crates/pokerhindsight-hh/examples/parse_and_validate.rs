@@ -3,14 +3,14 @@
 //!
 //! Run with:
 //! ```sh
-//! cargo run -p rivermark-hh --example parse_and_validate
-//! cargo run -p rivermark-hh --example parse_and_validate -- fixtures/ggpoker/pokercraft_export_bundle.zip
+//! cargo run -p pokerhindsight-hh --example parse_and_validate
+//! cargo run -p pokerhindsight-hh --example parse_and_validate -- fixtures/ggpoker/pokercraft_export_bundle.zip
 //! ```
 
 use std::env;
 use std::path::PathBuf;
 
-use rivermark_hh::{HandValidator, ParserRegistry};
+use pokerhindsight_hh::{HandValidator, ParserRegistry};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let default_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))

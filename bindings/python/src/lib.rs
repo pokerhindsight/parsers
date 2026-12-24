@@ -1,11 +1,11 @@
-//! Standalone PyO3 Python bindings for `rivermark-hh`.
+//! Standalone PyO3 Python bindings for `pokerhindsight-hh`.
 //!
 //! 100% offline post-session parsing, chip-conservation validation, and OHH v1.4 / PHH TOML
 //! conversion. No live HUD, scraping, memory reading, or file-watching functionality exists.
 
+use pokerhindsight_hh::{ohh, phh, Hand};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use rivermark_hh::{ohh, phh, Hand};
 
 /// Auto-detects the poker room and parses a UTF-8 hand-history string.
 ///
@@ -13,7 +13,7 @@ use rivermark_hh::{ohh, phh, Hand};
 /// `diagnostics`, and validation summary counts.
 #[pyfunction]
 fn parse_str(input: &str) -> PyResult<String> {
-    let report = rivermark_hh::parse_str(input);
+    let report = pokerhindsight_hh::parse_str(input);
     serde_json::to_string(&report)
         .map_err(|e| PyValueError::new_err(format!("failed to serialize ParseReport: {e}")))
 }
@@ -23,13 +23,13 @@ fn parse_str(input: &str) -> PyResult<String> {
 /// Returns a JSON-encoded `ParseReport`.
 #[pyfunction]
 fn parse_zip_bytes(data: &[u8]) -> PyResult<String> {
-    let report = rivermark_hh::parse_zip_bytes(data)
+    let report = pokerhindsight_hh::parse_zip_bytes(data)
         .map_err(|e| PyValueError::new_err(format!("failed to parse zip archive: {e}")))?;
     serde_json::to_string(&report)
         .map_err(|e| PyValueError::new_err(format!("failed to serialize ParseReport: {e}")))
 }
 
-/// Converts a canonical `rivermark-hh` hand JSON string into Open Hand History (OHH v1.4) JSON.
+/// Converts a canonical `pokerhindsight-hh` hand JSON string into Open Hand History (OHH v1.4) JSON.
 #[pyfunction]
 fn to_ohh_json(hand_json: &str) -> PyResult<String> {
     let hand: Hand = serde_json::from_str(hand_json)
@@ -38,7 +38,7 @@ fn to_ohh_json(hand_json: &str) -> PyResult<String> {
         .map_err(|e| PyValueError::new_err(format!("failed to encode OHH v1.4 JSON: {e}")))
 }
 
-/// Converts a canonical `rivermark-hh` hand JSON string into UofT Poker Hand History (PHH) TOML.
+/// Converts a canonical `pokerhindsight-hh` hand JSON string into UofT Poker Hand History (PHH) TOML.
 #[pyfunction]
 fn to_phh_toml(hand_json: &str) -> PyResult<String> {
     let hand: Hand = serde_json::from_str(hand_json)
@@ -47,9 +47,9 @@ fn to_phh_toml(hand_json: &str) -> PyResult<String> {
         .map_err(|e| PyValueError::new_err(format!("failed to encode PHH TOML: {e}")))
 }
 
-/// Offline, exact-integer poker hand history parser bindings backed by `rivermark-hh`.
-#[pymodule(name = "rivermark_hh")]
-fn rivermark_hh_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
+/// Offline, exact-integer poker hand history parser bindings backed by `pokerhindsight-hh`.
+#[pymodule(name = "pokerhindsight_hh")]
+fn pokerhindsight_hh_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
     m.add_function(wrap_pyfunction!(parse_str, m)?)?;
     m.add_function(wrap_pyfunction!(parse_zip_bytes, m)?)?;

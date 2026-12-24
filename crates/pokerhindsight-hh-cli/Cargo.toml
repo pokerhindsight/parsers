@@ -1,5 +1,5 @@
 [package]
-name = "rivermark-hh-cli"
+name = "pokerhindsight-hh-cli"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -13,13 +13,13 @@ categories = ["command-line-utilities", "parsing", "games"]
 readme = "../../README.md"
 
 [[bin]]
-name = "rivermark-hh"
+name = "pokerhindsight-hh"
 path = "src/main.rs"
 
 [dependencies]
 anyhow.workspace = true
 clap.workspace = true
-rivermark-hh = { path = "../rivermark-hh" }
+pokerhindsight-hh = { path = "../pokerhindsight-hh" }
 serde_json.workspace = true
 
 [lints]

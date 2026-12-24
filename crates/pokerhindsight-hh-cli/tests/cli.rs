@@ -2,7 +2,7 @@ use std::path::PathBuf;
 use std::process::Command;
 
 fn bin() -> Command {
-    Command::new(env!("CARGO_BIN_EXE_rivermark-hh"))
+    Command::new(env!("CARGO_BIN_EXE_pokerhindsight-hh"))
 }
 
 fn fixture(rel: &str) -> PathBuf {

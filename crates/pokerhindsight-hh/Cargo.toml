@@ -1,5 +1,5 @@
 [package]
-name = "rivermark-hh"
+name = "pokerhindsight-hh"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

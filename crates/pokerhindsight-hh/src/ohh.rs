@@ -124,7 +124,7 @@ pub type PlayerBountyMeta = (Option<i64>, i64, Option<String>, Option<u32>);
 type RoundsMapEntry = (String, Option<Vec<String>>, Vec<OhhAction>);
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct OhhRivermarkExt {
+pub struct OhhPokerHindsightExt {
     pub room: RoomId,
     pub is_anonymous_room: bool,
     pub format: GameFormat,
@@ -206,7 +206,7 @@ pub struct OhhHand {
     pub rounds: Vec<OhhRound>,
     pub pots: Vec<OhhPot>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub rivermark_ext: Option<OhhRivermarkExt>,
+    pub pokerhindsight_ext: Option<OhhPokerHindsightExt>,
 }
 
 /// Converts a canonical [`Hand`] into an OHH v1.4.6 [`OhhDocument`].
@@ -475,7 +475,7 @@ pub fn to_ohh_doc(hand: &Hand) -> OhhDocument {
         }
     }
 
-    let ext = OhhRivermarkExt {
+    let ext = OhhPokerHindsightExt {
         room: hand.room,
         is_anonymous_room: hand.is_anonymous_room,
         format: hand.format,
@@ -535,7 +535,7 @@ pub fn to_ohh_doc(hand: &Hand) -> OhhDocument {
             players,
             rounds,
             pots,
-            rivermark_ext: Some(ext),
+            pokerhindsight_ext: Some(ext),
         },
     }
 }
@@ -543,20 +543,20 @@ pub fn to_ohh_doc(hand: &Hand) -> OhhDocument {
 /// Converts an OHH v1.4 [`OhhDocument`] back into a canonical [`Hand`].
 ///
 /// Uses exact decimal parsing when converting JSON numbers to `AmountUnits` and preserves all
-/// Rivermark metadata when `rivermark_ext` is present.
+/// PokerHindsight metadata when `pokerhindsight_ext` is present.
 pub fn from_ohh_doc(doc: OhhDocument) -> Result<Hand, OhhError> {
     let ohh = doc.ohh;
     let room = ohh
-        .rivermark_ext
+        .pokerhindsight_ext
         .as_ref()
         .map(|e| e.room)
         .unwrap_or_else(|| RoomId::from_str(&ohh.site_name).unwrap_or(RoomId::Generic));
     let scale = ohh
-        .rivermark_ext
+        .pokerhindsight_ext
         .as_ref()
         .map(|e| e.unit_scale.max(1))
         .unwrap_or_else(|| infer_scale_from_ohh(&ohh));
-    let ext = ohh.rivermark_ext;
+    let ext = ohh.pokerhindsight_ext;
 
     let mut hand = Hand::new(room, &ohh.game_number);
     hand.is_anonymous_room = ext

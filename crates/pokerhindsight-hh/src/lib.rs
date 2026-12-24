@@ -1,4 +1,4 @@
-//! # rivermark-hh
+//! # pokerhindsight-hh
 //!
 //! Open-core (MIT), offline, exact-integer poker hand history parser, chip-conservation
 //! legality validator, and OHH v1.4 / PHH TOML codec.

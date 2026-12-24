@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="rivermark-parsers — offline exact-integer poker hand history parser, chip-conservation validator, and OHH/PHH codec" width="100%" />
+  <img src="assets/banner.svg" alt="pokerhindsight/parsers — offline exact-integer poker hand history parser, chip-conservation validator, and OHH/PHH codec" width="100%" />
 </p>
 
 <p align="center">
@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rivermark-gg/rivermark-parsers/actions/workflows/ci.yml"><img src="https://github.com/rivermark-gg/rivermark-parsers/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/pokerhindsight/parsers/actions/workflows/ci.yml"><img src="https://github.com/pokerhindsight/parsers/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT-10B981?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/rust-1.89%2B-F74C00?style=flat-square&logo=rust&logoColor=white" alt="Rust 1.89+" />
   <img src="https://img.shields.io/badge/OHH-v1.4.6%20JSON-0EA5E9?style=flat-square" alt="OHH v1.4.6 JSON" />
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="#why-rivermark-hh">Why rivermark-hh</a> ·
+  <a href="#why-pokerhindsight-hh">Why pokerhindsight-hh</a> ·
   <a href="#supported-rooms">Supported Rooms</a> ·
   <a href="#cli-quickstart">CLI</a> ·
   <a href="#rust-library">Rust</a> ·
@@ -27,9 +27,9 @@
 
 ---
 
-> **Compliance Guardrail:** `rivermark-hh` is strictly for **100% offline post-session ingestion** of explicit `.txt`, `.hh`, `.log`, `.zip` exports or user-selected folders. It intentionally contains **zero** live HUD, table scraping, screen capture, memory reading, process hooking, OS process scanning, or background file-tailing/watching code.
+> **Compliance Guardrail:** `pokerhindsight-hh` is strictly for **100% offline post-session ingestion** of explicit `.txt`, `.hh`, `.log`, `.zip` exports or user-selected folders. It intentionally contains **zero** live HUD, table scraping, screen capture, memory reading, process hooking, OS process scanning, or background file-tailing/watching code.
 
-## Why `rivermark-hh`?
+## Why `pokerhindsight-hh`?
 
 - **Exact-integer chip conservation (`AmountUnits(i64)`):** Stacks, blinds, antes/BBA, straddles, bets, side pots, uncalled returns, rake, jackpot, bounties, and EV cashouts use exact `i64` minor units with checked arithmetic and strict decimal parsing (rejects silent rounding). Zero floating-point drift.
 - **Built-in legality & pot validator (`HandValidator`):** Recomputes every player's `committed`, `uncalled_returned`, `collected`, `cashout`, `invested`, and `net_won_units`, derives missing positions, slices theoretical side pots, and flags exact discrepancies with source-anchored 1-based `line:column` `ParseDiagnostic` spans.
@@ -50,7 +50,7 @@ flowchart LR
     D --> E["HandValidator (Conservation + Side Pots + Diagnostics)"]
     E --> F["OHH v1.4.6 JSON / JSONL"]
     E --> G["UofT PHH TOML"]
-    E --> H["rivermark-hh CLI"]
+    E --> H["pokerhindsight-hh CLI"]
     E --> I["Python (PyO3 / maturin)"]
 ```
 
@@ -58,9 +58,9 @@ flowchart LR
 
 | Path | Role |
 |---|---|
-| [`crates/rivermark-hh`](crates/rivermark-hh) | Core MIT library: 5 room parsers, `AmountUnits`, `HandValidator`, `archive`, `ohh`, `phh`, and runnable `examples/`. |
-| [`crates/rivermark-hh-cli`](crates/rivermark-hh-cli) | Standalone offline CLI binary (`rivermark-hh`: `parse`, `validate`, `convert`, `debug`). |
-| [`bindings/python`](bindings/python) | Optional standalone PyO3 / `maturin` bindings (`rivermark-hh-py`, excluded from root Cargo workspace). |
+| [`crates/pokerhindsight-hh`](crates/pokerhindsight-hh) | Core MIT library: 5 room parsers, `AmountUnits`, `HandValidator`, `archive`, `ohh`, `phh`, and runnable `examples/`. |
+| [`crates/pokerhindsight-hh-cli`](crates/pokerhindsight-hh-cli) | Standalone offline CLI binary (`pokerhindsight-hh`: `parse`, `validate`, `convert`, `debug`). |
+| [`bindings/python`](bindings/python) | Optional standalone PyO3 / `maturin` bindings (`pokerhindsight-hh-py`, excluded from root Cargo workspace). |
 
 ## Supported Rooms
 
@@ -91,7 +91,7 @@ flowchart LR
 Install or run directly from the workspace:
 
 ```bash
-cargo run -p rivermark-hh-cli -- parse fixtures/ggpoker/pokercraft_export_bundle.zip
+cargo run -p pokerhindsight-hh-cli -- parse fixtures/ggpoker/pokercraft_export_bundle.zip
 ```
 
 Actual output:
@@ -107,14 +107,14 @@ files=3 hands=3 (valid=3, warnings=0, invalid=0) summaries=1 diagnostics=1
 Validate chip conservation strictly (warnings fail the exit code):
 
 ```bash
-cargo run -p rivermark-hh-cli -- validate fixtures/pokerstars/mtt_pko_bba_sidepot.txt --strict
+cargo run -p pokerhindsight-hh-cli -- validate fixtures/pokerstars/mtt_pko_bba_sidepot.txt --strict
 # validate: valid=1 warnings=0 invalid=0 diagnostics=0
 ```
 
 Inspect per-hand accounting, side-pot slices, board runs, and diagnostics:
 
 ```bash
-cargo run -p rivermark-hh-cli -- debug fixtures/pokerstars/mtt_pko_bba_sidepot.txt
+cargo run -p pokerhindsight-hh-cli -- debug fixtures/pokerstars/mtt_pko_bba_sidepot.txt
 ```
 
 Actual output:
@@ -138,15 +138,15 @@ Actual output:
 Convert to Open Hand History (OHH v1.4.6 JSON/JSONL) or UofT PHH (TOML):
 
 ```bash
-cargo run -p rivermark-hh-cli -- convert fixtures/pokerstars/cash_6max_nl100_rit_cashout.txt --to ohh
-cargo run -p rivermark-hh-cli -- convert fixtures/pokerstars/mtt_pko_bba_sidepot.txt --to phh
+cargo run -p pokerhindsight-hh-cli -- convert fixtures/pokerstars/cash_6max_nl100_rit_cashout.txt --to ohh
+cargo run -p pokerhindsight-hh-cli -- convert fixtures/pokerstars/mtt_pko_bba_sidepot.txt --to phh
 ```
 
 ## Rust Library
 
 ```rust
 use std::path::Path;
-use rivermark_hh::{ohh, phh, HandValidator, ParserRegistry};
+use pokerhindsight_hh::{ohh, phh, HandValidator, ParserRegistry};
 
 let registry = ParserRegistry::with_defaults();
 let report = registry.parse_path(Path::new("fixtures/ggpoker/pokercraft_export_bundle.zip"))?;
@@ -170,14 +170,14 @@ for hand in &report.hands {
 ### Runnable Examples
 
 ```bash
-cargo run -p rivermark-hh --example parse_and_validate
-cargo run -p rivermark-hh --example convert_ohh_phh
+cargo run -p pokerhindsight-hh --example parse_and_validate
+cargo run -p pokerhindsight-hh --example convert_ohh_phh
 ```
 
 You can also pass any custom file, `.zip` archive, or directory path after `--`:
 
 ```bash
-cargo run -p rivermark-hh --example parse_and_validate -- fixtures/ggpoker/pokercraft_export_bundle.zip
+cargo run -p pokerhindsight-hh --example parse_and_validate -- fixtures/ggpoker/pokercraft_export_bundle.zip
 ```
 
 ## Python Bindings
@@ -193,23 +193,23 @@ maturin develop --release
 ```python
 import json
 from pathlib import Path
-import rivermark_hh
+import pokerhindsight_hh
 
 raw = Path("fixtures/pokerstars/mtt_pko_bba_sidepot.txt").read_text(encoding="utf-8")
-report = json.loads(rivermark_hh.parse_str(raw))
+report = json.loads(pokerhindsight_hh.parse_str(raw))
 print(f"valid={report['hands_valid']} warnings={report['hands_with_warnings']}")
 
 zip_bytes = Path("fixtures/ggpoker/pokercraft_export_bundle.zip").read_bytes()
-zip_report = json.loads(rivermark_hh.parse_zip_bytes(zip_bytes))
+zip_report = json.loads(pokerhindsight_hh.parse_zip_bytes(zip_bytes))
 
 hand_json = json.dumps(report["hands"][0])
-ohh_json = rivermark_hh.to_ohh_json(hand_json)
-phh_toml = rivermark_hh.to_phh_toml(hand_json)
+ohh_json = pokerhindsight_hh.to_ohh_json(hand_json)
+phh_toml = pokerhindsight_hh.to_phh_toml(hand_json)
 ```
 
 ## Add Your Poker Room
 
-Play on a room that isn't supported yet — or spotted a subtle rake, bounty, or localization quirk? We built `rivermark-hh` specifically so adding a new room takes one focused file implementing [`HandParser`](crates/rivermark-hh/src/traits.rs), one sanitized fixture, and zero boilerplate.
+Play on a room that isn't supported yet — or spotted a subtle rake, bounty, or localization quirk? We built `pokerhindsight-hh` specifically so adding a new room takes one focused file implementing [`HandParser`](crates/pokerhindsight-hh/src/traits.rs), one sanitized fixture, and zero boilerplate.
 
 - **Read the 5-step guide:** [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - **Request a room (with anonymized sample):** [New Poker Room template](.github/ISSUE_TEMPLATE/new-poker-room.yml)
@@ -227,7 +227,7 @@ Play on a room that isn't supported yet — or spotted a subtle rake, bounty, or
 | **ClubGG** | New room | Open | Submit sanitized club export samples |
 | **Winamax / WPN / CoinPoker Summaries** | Summaries | Open | Implement `TournamentSummary` parsing (`supports_summaries() = true`) |
 
-If `rivermark-hh` saves you from debugging floating-point pot drift or writing another fragile regex parser, consider starring the repo so other poker devs can find it!
+If `pokerhindsight-hh` saves you from debugging floating-point pot drift or writing another fragile regex parser, consider starring the repo so other poker devs can find it!
 
 ## Documentation & Policies
 

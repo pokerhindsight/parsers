@@ -3,13 +3,13 @@ requires = ["maturin>=1.7,<2.0"]
 build-backend = "maturin"
 
 [project]
-name = "rivermark-hh"
+name = "pokerhindsight-hh"
 version = "0.1.0"
 description = "Offline, exact-integer poker hand history parser, chip-conservation validator, and OHH v1.4 / PHH TOML codec."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
-authors = [{ name = "Rivermark Contributors" }]
+authors = [{ name = "PokerHindsight Contributors" }]
 keywords = ["poker", "hand-history", "ohh", "phh", "parser"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -28,10 +28,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://rivermark.gg"
-Repository = "https://github.com/rivermark-gg/rivermark-parsers"
+Homepage = "https://pokerhindsight.com"
+Repository = "https://github.com/pokerhindsight/parsers"
 
 [tool.maturin]
-module-name = "rivermark_hh"
+module-name = "pokerhindsight_hh"
 bindings = "pyo3"
 strip = true

@@ -26,7 +26,7 @@ pub enum PhhError {
     InvalidAmount { value: String, unit_scale: u32 },
 }
 
-/// UofT Poker Hand History (PHH TOML) document with optional `[rivermark]` metadata table for
+/// UofT Poker Hand History (PHH TOML) document with optional `[pokerhindsight]` metadata table for
 /// lossless canonical round-trips.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PhhDocument {
@@ -63,7 +63,7 @@ pub struct PhhDocument {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub time: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub rivermark: Option<PhhRivermarkExt>,
+    pub pokerhindsight: Option<PhhPokerHindsightExt>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -113,7 +113,7 @@ pub struct PhhExactPlayer {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct PhhRivermarkExt {
+pub struct PhhPokerHindsightExt {
     pub room: RoomId,
     pub room_hand_id: String,
     pub is_anonymous_room: bool,
@@ -314,7 +314,7 @@ pub fn to_phh_doc(hand: &Hand) -> PhhDocument {
         None => (None, None, None, None),
     };
 
-    let ext = PhhRivermarkExt {
+    let ext = PhhPokerHindsightExt {
         room: hand.room,
         room_hand_id: hand.room_hand_id.clone(),
         is_anonymous_room: hand.is_anonymous_room,
@@ -409,15 +409,15 @@ pub fn to_phh_doc(hand: &Hand) -> PhhDocument {
         month,
         day,
         time,
-        rivermark: Some(ext),
+        pokerhindsight: Some(ext),
     }
 }
 
 /// Converts a [`PhhDocument`] back into a canonical [`Hand`].
 ///
-/// Handles both Rivermark-annotated PHH files (100% lossless) and bare external UofT PHH files.
+/// Handles both PokerHindsight-annotated PHH files (100% lossless) and bare external UofT PHH files.
 pub fn from_phh_doc(doc: PhhDocument) -> Result<Hand, PhhError> {
-    if let Some(ext) = doc.rivermark {
+    if let Some(ext) = doc.pokerhindsight {
         let mut hand = Hand::new(ext.room, &ext.room_hand_id);
         hand.is_anonymous_room = ext.is_anonymous_room;
         hand.format = ext.format;

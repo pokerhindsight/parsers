@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use rivermark_hh::{
+use pokerhindsight_hh::{
     ohh, phh, AmountUnits, AnteType, BountyKind, GameFormat, ParserRegistry, RoomId,
     TournamentVariant, ValidationStatus,
 };

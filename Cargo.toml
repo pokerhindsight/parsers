@@ -1,8 +1,8 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/rivermark-hh",
-    "crates/rivermark-hh-cli",
+    "crates/pokerhindsight-hh",
+    "crates/pokerhindsight-hh-cli",
 ]
 
 [workspace.package]
@@ -10,9 +10,9 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
-repository = "https://github.com/rivermark-gg/rivermark-parsers"
-homepage = "https://rivermark.gg"
-authors = ["Rivermark Contributors"]
+repository = "https://github.com/pokerhindsight/parsers"
+homepage = "https://pokerhindsight.com"
+authors = ["PokerHindsight Contributors"]
 
 [workspace.dependencies]
 blake3 = "1.8"
